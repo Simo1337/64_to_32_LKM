@@ -1,4 +1,4 @@
-obj-m := to32.o
+obj-m:=to32.o
 to32-objs := 64_to_32.o tramp.o
 OBJECT_FILES_NON_STANDARD_tramp.o := y
 
