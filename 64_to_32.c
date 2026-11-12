@@ -7,6 +7,8 @@
 #include <asm/cpufeature.h>
 
 MODULE_LICENSE("GPL");
+MODULE_AUTHOR("Simone Bonaccorso <simonebonaccorso17@gmail.com> | Università degli Studi di Roma TorVergata");
+
 
 struct gdt_entry{
 	unsigned short limit_low;
@@ -34,9 +36,6 @@ struct msr_data{
 extern char tramp_start[], tramp_end[];
 
 extern int to_32(unsigned long base_pa, unsigned long pml4_pa);
-
-uint64_t plm4_phys;
-
 
 static void gdt_set_gate(int num, unsigned int base, unsigned int limit, unsigned char access, unsigned char gran){
 
@@ -104,17 +103,6 @@ static int __init to32(void){
 	for (int i = 0; i <= 7; i++){
 		pt[index_pt + i] = (dma_base + (i*0x1000)) | 0x3;
 	}
-
-	/*
-	printk(KERN_INFO "Indirizzo PLM4 : %lx\n", plm4_table);
-	printk(KERN_INFO "Indirizzo fisico PDPT : %llx\n", pdpt_pa);
-	printk(KERN_INFO "Indirizzo fisico PD : %llx\n", pd_pa);
-	printk(KERN_INFO "Indirizzo fisico PT : %llx\n", pt_pa);
-
-	printk(KERN_INFO "Entry PLM4 : %llu\n", plm4_table[index_plm4]);
-	printk(KERN_INFO "Entry PDPT : %llu\n", pdpt[index_pdpt]);
-	printk(KERN_INFO "Entry PD : %llu\n", pd[index_pd]);
-	*/
 
 	unsigned long *stackArea_64 = (unsigned long*)(virt_addr + sizeof(gdt) + 0x1400);
 
