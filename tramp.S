@@ -31,6 +31,7 @@
 #define CR0_PG      31
 #define CR4_PAE     5
 #define CR4_LA57    12
+#define CR4_VMXE    13
 #define CR4_PCIDE   17
 #define CR4_CET     23
 #define EFER_LME    8
@@ -57,6 +58,9 @@ SYM_FUNC_START(to_32)
 	movq %cr4, %rax
 	btq $CR4_LA57, %rax
 	jc .Lla57
+  
+  btq $CR4_VMXE, %rax
+  jc .Lvmxe
 
 	pushq %rbx
 	pushq %rbp
@@ -103,6 +107,10 @@ SYM_FUNC_START(to_32)
 .Lla57:
 	movl $-1, %eax
 	ret
+
+ .Lvmxe:
+  movl $-2, %eax
+  ret
 SYM_FUNC_END(to_32)
 
 
